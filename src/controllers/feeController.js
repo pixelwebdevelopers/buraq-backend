@@ -684,7 +684,7 @@ exports.getBulkFees = async (req, res) => {
         }
 
         const page = parseInt(req.query.page) || 1;
-        const limit = parseInt(req.query.limit) || 10;
+        const limit = parseInt(req.query.limit) || 12;
         const offset = (page - 1) * limit;
 
         const { count, rows: feeLogs } = await FeeLog.findAndCountAll({

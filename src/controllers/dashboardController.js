@@ -1,4 +1,4 @@
-const { Student, Branch, User } = require('../models');
+const { Student, Branch, User, Family } = require('../models');
 
 const dashboardController = {
     getStats: async (req, res, next) => {
@@ -10,16 +10,19 @@ const dashboardController = {
                 totalStudents: 0,
                 totalStaff: 0,
                 totalBranches: 0,
+                totalFamilies: 0,
             };
 
             if (role === 'ADMIN') {
                 stats.totalBranches = await Branch.count();
                 stats.totalStudents = await Student.count();
+                stats.totalFamilies = await Family.count();
                 stats.totalStaff = await User.count({ where: { role: 'STAFF' } });
                 stats.totalPrincipals = await User.count({ where: { role: 'PRINCIPAL' } });
             } else {
                 // PRINCIPAL or STAFF
                 stats.totalStudents = await Student.count({ where: { branchId } });
+                stats.totalFamilies = await Family.count({ where: { branchId } });
                 stats.totalStaff = await User.count({ where: { branchId, role: 'STAFF' } });
             }
 
